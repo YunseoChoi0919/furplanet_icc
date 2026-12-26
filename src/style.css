@@ -1,0 +1,151 @@
+/* 색이랑 배경은 theme.css */
+* { box-sizing: border-box; }
+/* 끝에서 당겼을 때 보이는 검은 화면 제거 */
+html, body { overscroll-behavior: none; }
+html { background: #131219; }
+body { margin: 0; font-family: 'Heejoy', 'Jua', sans-serif; background: #131219; color: var(--cream); }
+/* 컴퓨터에서도 폰 크기로 */
+#app { max-width: 480px; min-height: 100vh; margin: 0 auto; position: relative; }
+.screen { display: flex; min-height: 100vh; padding: 20px; flex-direction: column; }
+h1, h2 { font-weight: 400; letter-spacing: .04em; text-shadow: var(--glow); }
+h1 { margin: 0; font-size: 2rem; }
+h2 { margin: 0 0 12px; font-size: 1.8rem; }
+.center { flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 16px; text-align: center; }
+#planet { width: 100%; max-width: 400px; aspect-ratio: 1; }
+.mini-planet { width: 120px; height: 120px; animation: bob 4s ease-in-out infinite; }
+@keyframes bob { 50% { transform: translateY(-8px); } }
+/* 아이디 만들기 화면: 제자리에서 데굴데굴 */
+.mini-planet.rolling { animation: roll 6s linear infinite; }
+@keyframes roll { to { transform: rotate(360deg); } }
+
+/* 버튼 */
+button, .btn { font: inherit; font-size: 1.1rem; padding: 10px 14px; border: none; background: none; cursor: pointer; text-align: center; text-decoration: none; color: var(--cream); display: block; transition: transform .1s, opacity .1s; }
+button:hover, .btn:hover { opacity: .7; }
+button:active, .btn:active { transform: translateY(3px); }
+button.primary { font-size: 1.35rem; padding: 16px; }
+.full { width: 100%; }
+/* 수정 저장 물결 밑줄. 글자 너비만큼만 */
+button.wavy { align-self: center; margin-top: 20px; padding: 12px 6px 16px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='10'%3E%3Cpath d='M0 5 Q5 0 10 5 T20 5' fill='none' stroke='%23b3a9c4' stroke-width='1.5'/%3E%3C/svg%3E") repeat-x left bottom; }
+.link { opacity: .65; font-size: 1rem; }
+.link.delete { margin-top: 40px; }
+
+/* 입력칸 꼬불꼬불 밑줄 */
+input { font: inherit; font-size: 1.15rem; width: 180px; align-self: center; padding: 12px 4px 16px; margin-bottom: 4px; border: none; border-radius: 0; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='10'%3E%3Cpath d='M0 5 Q5 0 10 5 T20 5' fill='none' stroke='%23b3a9c4' stroke-width='1.5'/%3E%3C/svg%3E") repeat-x left bottom; color: var(--cream); text-align: center; }
+input::placeholder { color: var(--lavender); opacity: .7; }
+input:focus { outline: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='10'%3E%3Cpath d='M0 5 Q5 0 10 5 T20 5' fill='none' stroke='%23d9a596' stroke-width='1.5'/%3E%3C/svg%3E"); }
+:focus-visible:not(input) { outline: 1px dashed var(--peach); outline-offset: 2px; }
+.stack { display: flex; flex-direction: column; gap: 12px; width: 100%; max-width: 300px; }
+.stack button.primary { margin-top: -14px; } /* 입력칸에 더 붙이기: 숫자를 키우면 위로 */
+/* 입력칸 옆에 버튼을 두는 배치 */
+.stack.row { flex-direction: row; justify-content: center; align-items: center; gap: 4px; }
+.stack.row input { margin: 0; padding: 8px 4px; background: none; }
+/* 물결선은 입력칸과 GO! 아래까지 한 줄로 */
+.stack.row { width: auto; align-self: center; margin-top: -18px; padding-bottom: 8px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='10'%3E%3Cpath d='M0 5 Q5 0 10 5 T20 5' fill='none' stroke='%23b3a9c4' stroke-width='1.5'/%3E%3C/svg%3E") repeat-x left bottom; }
+.stack.row:focus-within { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='10'%3E%3Cpath d='M0 5 Q5 0 10 5 T20 5' fill='none' stroke='%23d9a596' stroke-width='1.5'/%3E%3C/svg%3E"); }
+.stack.row button.primary { margin: 0; padding: 10px 8px; }
+
+.message { margin: 0; color: var(--peach); }
+.links { display: flex; justify-content: center; gap: 12px; }
+
+/* 갤러리 */
+.screen .topbar { display: flex; gap: 4px; align-items: center; margin: -20px -20px 16px; padding: 10px 12px; position: sticky; top: 0; z-index: 3; background: rgba(27, 26, 36, .7); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+.topbar a:first-child { margin-right: auto; } /* 갤러리는 왼쪽, 나머지는 오른쪽 */
+.topbar a { position: relative; isolation: isolate; padding: 8px clamp(8px, 3vw, 16px); font-size: min(1.45rem, 5.8vw); white-space: nowrap; color: var(--cream); text-decoration: none; }
+.topbar a:hover { opacity: .75; }
+/* 눌린(현재) 버튼: 글자 뒤에 번지는 빛 */
+.topbar a::before { content: ''; position: absolute; inset: 0; z-index: -1; border-radius: 999px; background: radial-gradient(ellipse, rgba(217, 165, 150, .75), rgba(179, 169, 196, .35) 55%, transparent 75%); filter: blur(7px); opacity: 0; transition: opacity .25s; }
+.topbar a.on::before, .topbar a:active::before { opacity: 1; }
+.topbar a.on { text-shadow: var(--glow); }
+/* 갤러리 행성 (위치는 Gallery.jsx에서 계산) */
+.space { position: relative; margin-top: 8px; }
+.planet-card { position: absolute; display: flex; flex-direction: column; align-items: center; text-decoration: none; color: inherit; animation: drift-planet var(--time) ease-in-out var(--delay) infinite alternate; transition: scale .25s; }
+.planet-card:hover, .planet-card:active { scale: 1.08; }
+@keyframes drift-planet { from { transform: translateY(-7px); } to { transform: translateY(7px); } }
+.thumb { position: relative; width: 100%; aspect-ratio: 1; }
+.thumb img { display: block; width: 100%; height: 100%; }
+/* 일부 행성의 가는 궤도 */
+.ringed .thumb::after { content: ''; position: absolute; left: -6%; right: -6%; top: 36%; height: 28%; border: 1px solid rgba(237, 232, 220, .45); border-top-color: transparent; border-radius: 50%; rotate: var(--tilt); }
+.meta { margin-top: -6px; text-align: center; font-size: 1.1rem; overflow-wrap: anywhere; }
+.planet-card .open { display: block; width: 100%; text-decoration: none; color: inherit; }
+.planet-card .mine { font-size: .85rem; color: var(--lavender); white-space: nowrap; }
+/* edit 위성과 reset 버튼의 둥실둥실 */
+.planet-card .title { position: relative; max-width: 100%; margin-top: -6px; }
+.planet-card a.meta { display: block; margin: 0; color: inherit; text-decoration: none; }
+.planet-card .moon { position: absolute; left: calc(100% + 9px); top: 50%; width: 28px; height: 28px; margin-top: -14px; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 50%; background: #2d2a3a; color: var(--cream); font-size: .75rem; text-decoration: none; box-shadow: var(--glow); animation: orbit-bob 3s ease-in-out infinite alternate; }
+.planet-card .moon::after { content: ''; position: absolute; inset: -7px; } /* 작아도 누르기 쉽게 */
+@keyframes orbit-bob {
+  from { transform: translate(-3px, -5px); }
+  to   { transform: translate(4px, 7px); }
+}
+.empty { text-align: center; color: var(--lavender); padding: 40px 0; }
+.who { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 8px; font-size: .9rem; color: var(--lavender); }
+.who button { flex-shrink: 0; padding: 4px; font-size: .9rem; }
+
+/* 털뭉치 만들기 */
+.preview { display: grid; place-items: center; margin-bottom: 16px; }
+.preview iframe { width: min(80%, 320px); aspect-ratio: 1; border: 0; color-scheme: normal; }
+.options { display: flex; flex-direction: column; gap: 10px; margin-bottom: 8px; }
+.option { display: flex; align-items: center; gap: 12px; }
+.option span { width: 3em; }
+.slot { flex: 1; padding: 10px; border: 1px dashed var(--line); border-radius: 12px; text-align: center; color: var(--lavender); }
+
+/* 저장 팝업 */
+.dialog { width: min(88vw, 340px); padding: 24px 20px 12px; border: none; outline: none; border-radius: 24px; background: #252330; color: var(--cream); text-align: center; }
+.dialog::backdrop { background: rgba(10, 9, 14, .65); backdrop-filter: blur(3px); }
+.dialog h2 { overflow-wrap: anywhere; }
+.visibility { display: flex; justify-content: center; gap: 28px; border: none; padding: 0; margin: 12px 0 0; }
+.visibility label { display: flex; align-items: center; gap: 6px; cursor: pointer; }
+.visibility input { width: auto; margin: 0; padding: 0; background: none; accent-color: var(--peach); }
+.hint { margin: 8px 0; font-size: .9rem; color: var(--lavender); }
+.actions { display: flex; justify-content: center; gap: 16px; }
+/* 로그인 안내 팝업: 글자 크기를 하나로 */
+.dialog.notice { padding-top: 20px; font-size: 1.15rem; }
+.dialog.notice .hint, .dialog.notice button { font-size: inherit; }
+.dialog.notice:focus-visible { outline: none; }
+.dialog.notice .hint { color: var(--cream); }
+.dialog.notice button { padding: 10px 14px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .planet-card, .planet-card .moon { animation: none; }
+  .mini-planet, .mini-planet.rolling { animation: none; }
+}
+
+/* 털뭉치 만들기: 꼬불꼬불 밑줄 */
+.topbar a.make { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='7'%3E%3Cpath d='M0 3.5 Q3.5 0 7 3.5 T14 3.5' fill='none' stroke='white' stroke-width='1'/%3E%3C/svg%3E") repeat-x left bottom; padding-left: 8px; padding-right: 8px; margin: 0 8px; }
+.topbar a:not(:first-child) { font-size: min(1.16rem, 4.64vw); } /* MY와 만들기는 Galaxy의 0.8배 */
+
+
+/* 휴대폰: 스크롤은 되고 스크롤바만 숨김 */
+@media (pointer: coarse) {
+  * { scrollbar-width: none; }
+  *::-webkit-scrollbar { display: none; }
+  /* 아이폰은 페이지 전체의 스크롤바가 잘 안 숨겨져서, 페이지는 고정하고 앱 영역 안에서 스크롤 */
+  html, body { height: 100%; overflow: hidden; }
+  #app { height: 100vh; height: 100dvh; min-height: 0; overflow-y: auto; overscroll-behavior: none; }
+  .screen { min-height: 100%; }
+}
+
+/* Galaxy 옆 위성. 좌우랑 위아래를 어긋나게 움직이면 타원이 됨. 위로 갈 땐 글자 뒤로 */
+.topbar a:first-child::after { content: ''; position: absolute; width: 5.5px; height: 5.5px; margin: -2.75px; border-radius: 50%; background: #fff1bd; box-shadow: 0 0 5px 1.5px rgba(255, 222, 135, .85); pointer-events: none;
+  animation: moon-x 2s ease-in-out var(--orbit, 0s) infinite alternate, moon-y 2s ease-in-out calc(var(--orbit, 0s) - 1s) infinite alternate, moon-size 2s ease-in-out calc(var(--orbit, 0s) - 1s) infinite alternate, moon-depth 4s step-end var(--orbit, 0s) infinite; }
+@keyframes moon-x { from { left: 4%; } to { left: 96%; } }
+@keyframes moon-y { from { top: 24%; } to { top: 82%; } }
+@keyframes moon-size { from { scale: .6; } to { scale: 1.1; } }
+@keyframes moon-depth { 0% { z-index: 1; } 50% { z-index: -1; } }
+@media (prefers-reduced-motion: reduce) { .topbar a:first-child::after { animation: none; left: 94%; top: 24%; } }
+
+/* 우하단 '처음으로' 버튼. 큰 화면에서도 가운데 480px 틀 안에 */
+.screen .home { position: fixed; right: max(14px, calc(50% - 226px)); bottom: calc(14px + env(safe-area-inset-bottom)); z-index: 5; padding: 8px 14px; border: 1px solid rgba(255, 246, 236, .28); border-radius: 999px; background: rgba(27, 26, 36, .75); color: #fff6ec; font: 1rem 'Heejoy', sans-serif; text-decoration: none; }
+.screen.has-home { padding-bottom: 76px; } /* 버튼이 내용을 가리지 않게 */
+.need-login { font-size: 1.6rem; line-height: 1.5; word-break: keep-all; }
+
+/* 만들기 화면: 털 행성 우상단의 reset */
+.preview { position: relative; }
+.screen .preview .reset { position: absolute; top: 4px; right: 6px; z-index: 2; width: 36px; height: 36px; min-height: 0; margin: 0; padding: 0; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 50%; background: #2d2a3a; color: var(--cream); font: inherit; font-size: .8rem; box-shadow: var(--glow); cursor: pointer; animation: orbit-bob 3s ease-in-out infinite alternate; }
+.screen .preview .reset::after { content: ''; position: absolute; inset: -6px; } /* 작아도 누르기 쉽게 */
+@media (prefers-reduced-motion: reduce) { .screen .preview .reset { animation: none; } }
+/* 수정 화면 좌상단의 닫기(X) */
+.screen .preview .close { position: absolute; top: 4px; left: 6px; z-index: 2; width: 36px; height: 36px; min-height: 0; margin: 0; padding: 0; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 50%; background: rgba(27, 26, 36, .75); color: var(--cream); font: 1rem sans-serif; cursor: pointer; }
+
+/* 좌하단 언어 전환 버튼 ('처음으로'와 마주 보게) */
+.screen .lang { position: fixed; left: max(14px, calc(50% - 226px)); bottom: calc(14px + env(safe-area-inset-bottom)); z-index: 5; width: auto; min-width: 44px; min-height: 0; margin: 0; padding: 8px 12px; border: 1px solid rgba(255, 246, 236, .28); border-radius: 999px; background: rgba(27, 26, 36, .75); color: #fff6ec; font: 1rem 'Heejoy', sans-serif; cursor: pointer; }

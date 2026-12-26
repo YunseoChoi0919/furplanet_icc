@@ -1,0 +1,74 @@
+@font-face {
+  font-family: 'Heejoy';
+  src: url('https://cdn.jsdelivr.net/gh/Project-Noonnu/2611080015@heejoy-thin/heejoy-thin/HEEJOY-Regular.woff2') format('woff2');
+  font-display: swap;
+}
+html, body { margin: 0; height: 100%; overflow: hidden; background: #131219; }
+html, body { overscroll-behavior: none; }
+canvas { display: block; touch-action: none; }
+.topbar { position: fixed; top: 0; left: 50%; transform: translateX(-50%); width: min(100%, 480px); box-sizing: border-box; z-index: 10; display: flex; gap: 4px; padding: 10px 12px; background: rgba(27, 26, 36, .7); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+.topbar a:first-child { margin-right: auto; } /* 갤러리는 왼쪽, 나머지는 오른쪽 */
+.topbar a { position: relative; isolation: isolate; padding: 8px clamp(8px, 3vw, 16px); font: min(23px, 5.8vw) 'Heejoy', sans-serif; white-space: nowrap; color: #fff6ec; text-decoration: none; }
+.topbar a::before { content: ''; position: absolute; inset: 0; z-index: -1; border-radius: 999px; background: radial-gradient(ellipse, rgba(217, 165, 150, .75), rgba(179, 169, 196, .35) 55%, transparent 75%); filter: blur(7px); opacity: 0; transition: opacity .25s; }
+.topbar a:active::before { opacity: 1; }
+
+/* 털뭉치 만들기: 꼬불꼬불 밑줄 */
+.topbar a.make { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='7'%3E%3Cpath d='M0 3.5 Q3.5 0 7 3.5 T14 3.5' fill='none' stroke='white' stroke-width='1'/%3E%3C/svg%3E") repeat-x left bottom; padding-left: 8px; padding-right: 8px; margin: 0 8px;  } 
+.topbar a:not(:first-child) { font-size: min(18.4px, 4.64vw); } /* MY와 만들기는 Galaxy의 0.8배 */
+
+
+/* Galaxy 주위를 도는 작은 위성. 좌우·위아래 움직임을 반 박자 어긋나게 겹쳐 타원 궤도를 만들고, 위쪽을 지날 때는 글자 뒤로 */
+.topbar a:first-child::after { content: ''; position: absolute; width: 5.5px; height: 5.5px; margin: -2.75px; border-radius: 50%; background: #fff1bd; box-shadow: 0 0 5px 1.5px rgba(255, 222, 135, .85); pointer-events: none;
+  animation: moon-x 2s ease-in-out var(--orbit, 0s) infinite alternate, moon-y 2s ease-in-out calc(var(--orbit, 0s) - 1s) infinite alternate, moon-size 2s ease-in-out calc(var(--orbit, 0s) - 1s) infinite alternate, moon-depth 4s step-end var(--orbit, 0s) infinite; }
+@keyframes moon-x { from { left: 4%; } to { left: 96%; } }
+@keyframes moon-y { from { top: 24%; } to { top: 82%; } }
+@keyframes moon-size { from { scale: .6; } to { scale: 1.1; } }
+@keyframes moon-depth { 0% { z-index: 1; } 50% { z-index: -1; } }
+@media (prefers-reduced-motion: reduce) { .topbar a:first-child::after { animation: none; left: 94%; top: 24%; } }
+
+/* 우주 배경: 앱 화면(src/theme.css의 .screen)과 같음 */
+.space { position: fixed; top: 0; bottom: 0; left: 50%; transform: translateX(-50%); width: min(100%, 480px); overflow: hidden; pointer-events: none;
+  background:
+    radial-gradient(ellipse at 15% 12%, rgba(132, 112, 156, .34), transparent 52%),   /* 왼쪽 위: 흐린 보라 */
+    radial-gradient(ellipse at 92% 48%, rgba(88, 126, 130, .28), transparent 50%),    /* 오른쪽: 흐린 청록 */
+    radial-gradient(ellipse at 18% 92%, rgba(146, 104, 112, .26), transparent 55%),   /* 왼쪽 아래: 흐린 장밋빛 */
+    linear-gradient(165deg, #131219 0%, #1f1d2a 48%, #2a2532 78%, #2e2630 100%);
+}
+.space::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity: .28;
+  mix-blend-mode: soft-light;
+}
+.space span { position: absolute; border-radius: 50%; opacity: var(--alpha); animation: drift ease-in-out infinite alternate; }
+@keyframes drift {
+  50%  { opacity: calc(var(--alpha) * .35); }
+  100% { transform: translate(var(--dx), var(--dy)); }
+}
+@media (prefers-reduced-motion: reduce) { .space span { animation: none; } }
+
+/* 우하단 '처음으로' 버튼. 큰 화면에서도 가운데 480px 틀 안에 */
+.home { position: fixed; right: max(14px, calc(50% - 226px)); bottom: calc(14px + env(safe-area-inset-bottom)); z-index: 5; padding: 8px 14px; border: 1px solid rgba(255, 246, 236, .28); border-radius: 999px; background: rgba(27, 26, 36, .75); color: #fff6ec; font: 1rem 'Heejoy', sans-serif; text-decoration: none; }
+
+/* 쓰다듬는 털뭉치의 이름과 만든 날 (상단 메뉴 아래) */
+.fur-title { position: fixed; top: 86px; left: 50%; transform: translateX(-50%); width: min(90%, 440px); z-index: 5; pointer-events: none; text-align: center; color: #fff6ec; font-family: 'Heejoy', sans-serif; }
+.fur-name { margin: 0; font: 1.8rem 'Heejoy', sans-serif; overflow-wrap: anywhere; text-shadow: 0 0 10px rgba(217, 165, 150, .55), 0 0 28px rgba(179, 169, 196, .7); }
+.fur-date { margin: 4px 0 0; font-size: .95rem; color: #b3a9c4; }
+.fur-hint { position: fixed; left: 50%; transform: translateX(-50%); z-index: 5; margin: 0; white-space: nowrap; pointer-events: none; font: 1.14rem 'Heejoy', sans-serif; color: #fff6ec; opacity: .7; }
+
+/* 좌하단 언어 전환 버튼 ('처음으로'와 마주 보게) */
+.lang { position: fixed; left: max(14px, calc(50% - 226px)); bottom: calc(14px + env(safe-area-inset-bottom)); z-index: 5; width: auto; min-width: 44px; min-height: 0; margin: 0; padding: 8px 12px; border: 1px solid rgba(255, 246, 236, .28); border-radius: 999px; background: rgba(27, 26, 36, .75); color: #fff6ec; font: 1rem 'Heejoy', sans-serif; cursor: pointer; }
+
+/* 이름 바로 오른쪽의 edit 위성 (이름은 가운데 그대로) */
+.fur-head { display: inline-block; position: relative; max-width: calc(100% - 96px); }
+.moon { position: absolute; top: -2px; left: calc(100% + 8px); width: 32px; height: 32px; display: grid; place-items: center; border: 1px solid rgba(255, 246, 236, .28); border-radius: 50%; background: #2d2a3a; color: #fff6ec; font-size: .85rem; text-decoration: none; box-shadow: 0 0 10px rgba(217, 165, 150, .55), 0 0 28px rgba(179, 169, 196, .7); pointer-events: auto; animation: orbit-bob 3s ease-in-out infinite alternate; }
+.moon[hidden] { display: none; }
+.moon::after { content: ''; position: absolute; inset: -7px; } /* 작아도 누르기 쉽게 */
+@keyframes orbit-bob {
+  from { transform: translate(-2px, -3px); }
+  to   { transform: translate(3px, 4px); }
+}
+@media (prefers-reduced-motion: reduce) { .moon { animation: none; } }

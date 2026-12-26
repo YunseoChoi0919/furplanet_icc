@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>furry</title>
+  <link rel="icon" type="image/png" href="images/favicon.png">
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+  <link rel="stylesheet" href="css/fur.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.4/p5.min.js"></script>
+</head>
+<body>
+  <!-- 우주 배경. React를 안 쓰는 페이지라 Particles.jsx를 여기에 다시 씀 -->
+  <div class="space" aria-hidden="true"></div>
+  <script>
+    const rand = (a, b) => a + Math.random() * (b - a);
+    const colors = ['#fff6ec', '#d9a596', '#b3a9c4', '#a3bdb2'];
+    for (let i = 0; i < 28; i++) {
+      const dot = document.createElement('span');
+      const size = 2 + Math.random() ** 2 * 7, duration = rand(9, 20);
+      dot.style.cssText = `left:${rand(0, 100)}%; top:${rand(0, 100)}%; width:${size}px; height:${size}px; background:${colors[Math.floor(rand(0, 4))]}; filter:${size > 6 ? 'blur(1px)' : 'none'}; --alpha:${rand(.12, .45)}; --dx:${rand(-35, 35)}px; --dy:${rand(-55, 25)}px; animation-duration:${duration}s; animation-delay:${-rand(0, duration)}s`;
+      document.querySelector('.space').append(dot);
+    }
+  </script>
+  <!-- 상단 메뉴 (NavBar.jsx랑 똑같이 맞춰야 함) -->
+  <nav class="topbar">
+    <a href="index.html#gallery">Galaxy</a>
+    <a href="index.html#my">MY</a>
+    <a class="make" href="index.html#create">털뭉치 행성 만들기</a>
+  </nav>
+  <script>document.querySelector('.topbar').style.setProperty('--orbit', `-${Date.now() % 4000}ms`);</script>
+  <a class="home" href="index.html">처음으로</a>
+  <button type="button" class="lang">EN</button>
+  <header class="fur-title"><div class="fur-head"><h1 class="fur-name"></h1><a class="moon" hidden>edit</a></div><p class="fur-date"></p></header>
+  <p class="fur-hint">털뭉치를 쓰다듬을 수 있어요.</p>
+  <script src="fur.js"></script>
+</body>
+</html>

@@ -23,6 +23,7 @@
 }
 
 .splash .subtitle { margin: 6px 0 14px; font-size: 1.15rem; color: var(--cream); text-align: center; word-break: keep-all; }
+.splash .device-hint { margin: -8px 0 14px; font-size: .9rem; color: var(--lavender); text-align: center; word-break: keep-all; }
 .splash button.primary { max-width: 300px; }
 
 /* 움직임 줄이기 설정을 켠 경우 */

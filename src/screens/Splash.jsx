@@ -23,6 +23,7 @@ export default function Splash() {
         <div className="container">
           <h1>{t('털뭉치 행성', 'Fur Planet')}</h1>
           <p className="subtitle">{t('쓰다듬고 싶은 날, 털뭉치 행성으로!', 'A little planet for the fur you miss')}</p>
+          <p className="device-hint">{t('휴대폰에서 보는 것을 추천해요', 'Best viewed on your phone')}</p>
           <button className="primary full" onClick={() => go(getUser() ? 'gallery' : 'login')}>{t('시작하기', 'Start')}</button>
         </div>
       </div>
